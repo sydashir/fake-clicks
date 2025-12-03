@@ -1,0 +1,51 @@
+proxy:
+  provider: "ipburger"  # or brightdata, smartproxy
+  api_key: "${PROXY_API_KEY}"
+  api_url: "https://api.ipburger.com/v1/proxies"
+  monthly_limit: 2
+  rotation_strategy: "round_robin"
+
+browser:
+  headless: false
+  timeout: 30000
+  viewport_width: [1366, 1920]
+  viewport_height: [768, 1080]
+  user_agents:
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36"
+
+behavior:
+  scroll_min_times: 2
+  scroll_max_times: 5
+  scroll_min_distance: 300
+  scroll_max_distance: 800
+  dwell_time_min: 10
+  dwell_time_max: 60
+  typing_speed_min: 0.1  # seconds per character
+  typing_speed_max: 0.3
+  click_targets:
+    - "contact us"
+    - "contact"
+    - "gallery"
+    - "about"
+    - "services"
+
+serp:
+  search_engine: "https://www.google.com"
+  max_pages: 2
+  retry_attempts: 3
+  page_load_timeout: 30000
+
+target:
+  domain: "renaissancerecovery.com"  # Change to your target domain
+  brand_name: "Renaissance Recovery"
+
+logging:
+  level: "INFO"
+  max_file_size: 104857600  # 100MB
+  log_directory: "data/logs"
+  console_output: true
+
+database:
+  path: "data/traffic_bot.db"
